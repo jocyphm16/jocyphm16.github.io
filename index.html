@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pham Thi Thuy Quynh — Computer vision &amp; ML</title>
+  <meta name="description" content="Pham Thi Thuy Quynh, IT student at the University of Transport and Communications working on computer vision and machine learning research. First author of a first-prize study on gaze-based online exam proctoring.">
+  <meta property="og:title" content="Pham Thi Thuy Quynh — Computer vision & ML">
+  <meta property="og:description" content="Computer vision and machine learning research, and the systems built around it.">
+  <meta property="og:image" content="assets/img/og.jpg">
+  <meta name="theme-color" content="#eef0e9">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="preload" as="image" href="assets/img/portrait-1400.webp" imagesrcset="assets/img/portrait-600.webp 600w, assets/img/portrait-900.webp 900w, assets/img/portrait-1400.webp 1400w" imagesizes="(max-width: 860px) 100vw, 50vw">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="monogram" href="index.html" aria-label="Pham Thi Thuy Quynh, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M2 11V2h9M37 2h9v9M46 37v9h-9M11 46H2v-9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text x="24" y="30.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="500" letter-spacing="-0.6" fill="currentColor">PTQ</text>
+          <rect x="37.5" y="8" width="3" height="3" fill="var(--signal)"/>
+        </svg>
+        <span>Pham Thi Thuy Quynh</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="#research">Research</a></li>
+          <li class="optional"><a href="#projects">Projects</a></li>
+          <li class="optional"><a href="#skills">Skills</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="name">
+      <div class="hero-copy">
+        <div class="hero-intro">
+          <h1 class="hero-name" id="name"><span class="line">Pham Thi</span> <span class="line">Thuy Quynh</span></h1>
+          <p class="hero-vi" lang="vi">Phạm Thị Thuý Quỳnh</p>
+        </div>
+        <div class="hero-rest">
+          <p class="hero-lede">I build computer vision systems and measure how well they hold up. My first-author study on gaze-based exam proctoring won first prize in UTC’s student research awards.</p>
+          <dl class="facts">
+            <div><dt>Focus</dt><dd>AI engineering, computer vision, ML research</dd></div>
+            <div><dt>Information Technology</dt><dd>UTC, 2024–2028</dd></div>
+            <div><dt>GPA</dt><dd>3.8 / 4.0</dd></div>
+          </dl>
+          <div class="actions">
+            <a class="button" href="projects/proctoring.html">Read the proctoring study</a>
+            <a class="text-link" href="#contact">Contact</a>
+            <a class="text-link" data-link="links.github" hidden>GitHub</a>
+            <a class="text-link" data-link="links.cv" hidden>CV (PDF)</a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-figure">
+        <picture>
+          <source type="image/webp" srcset="assets/img/portrait-600.webp 600w, assets/img/portrait-900.webp 900w, assets/img/portrait-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 50vw">
+          <img src="assets/img/portrait-900.jpg" srcset="assets/img/portrait-600.jpg 600w, assets/img/portrait-900.jpg 900w, assets/img/portrait-1400.jpg 1400w" sizes="(max-width: 860px) 100vw, 50vw" width="1400" height="1750" alt="Quynh by a lake with a forested hillside behind her, holding a Canon camera and looking off to the side." fetchpriority="high">
+        </picture>
+        <svg class="annotation" viewBox="0 0 1852 2315" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path class="box" d="M770 660V590h70M1020 590h70v70M1090 960v70h-70M840 1030h-70v-70"/>
+          <text x="770" y="560">face</text>
+          <circle class="eye" cx="834" cy="782" r="20"/>
+          <circle class="eye" cx="951" cy="813" r="20"/>
+          <line class="ray" x1="892" y1="798" x2="262" y2="272"/>
+          <circle class="head" cx="262" cy="272" r="13"/>
+          <text x="232" y="230">gaze</text>
+        </svg>
+        <figcaption>The face box and gaze ray my proctoring system estimates, drawn by hand here.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="research-title">Research</h2>
+          <p>Computer vision and language systems for real settings, from online exam rooms to metro trains.</p>
+        </header>
+
+        <article class="feature" aria-labelledby="feature-title">
+          <div class="feature-main">
+            <p class="feature-recognition">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V3h5M16 3h5v5M21 16v5h-5M8 21H3v-5" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="10.5" y="10.5" width="3" height="3" fill="var(--signal)"/></svg>
+              First prize, university-level student research, UTC<span data-show-if="proctoring.year" hidden>, <span data-text="proctoring.year"></span></span>
+            </p>
+            <h3 id="feature-title">AI-based online exam proctoring</h3>
+            <p class="feature-vi" lang="vi">Ứng dụng L2CS-Net giám sát trong thi cử trực tuyến</p>
+            <p class="feature-summary">A webcam-based system that estimates where a candidate is looking, checks that they are the registered person, and flags abnormal behaviour during an online exam. It runs at 15–20 frames per second on a CPU.</p>
+            <dl class="byline">
+              <dt>Role</dt><dd>First author</dd>
+              <dt>Data</dt><dd>About 1,500 frames from 25 participants</dd>
+              <dt>Stack</dt><dd>L2CS-Net (ResNet-50), MediaPipe Face Mesh, ByteTrack, InsightFace / ArcFace, Python, FastAPI</dd>
+            </dl>
+          </div>
+
+          <div class="results">
+            <table class="metrics">
+              <caption><strong>Reported results</strong> on the experimental set of about 1,500 frames from 25 participants.</caption>
+              <thead><tr><th scope="col">Metric</th><th scope="col" style="text-align:right">Value</th></tr></thead>
+              <tbody>
+                <tr class="lead"><th scope="row">Precision</th><td>92.00<span class="unit">%</span></td></tr>
+                <tr><th scope="row">F1-score</th><td>89.32<span class="unit">%</span></td></tr>
+                <tr><th scope="row">Recall</th><td>86.79<span class="unit">%</span></td></tr>
+                <tr><th scope="row">False positive rate <small>lower is better</small></th><td>8.51<span class="unit">%</span></td></tr>
+                <tr><th scope="row">Speed <small>CPU only</small></th><td>15–20<span class="unit">fps</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="pipeline">
+            <h4>How a frame moves through the system</h4>
+            <ol>
+              <li><strong>Find the face</strong><span>MediaPipe Face Mesh landmarks</span></li>
+              <li><strong>Follow it</strong><span>ByteTrack across frames</span></li>
+              <li><strong>Check identity</strong><span>InsightFace / ArcFace embeddings</span></li>
+              <li><strong>Estimate gaze</strong><span>L2CS-Net, ResNet-50, adaptive scaling</span></li>
+              <li><strong>Judge behaviour</strong><span>Finite-state machine over time</span></li>
+              <li><strong>Serve results</strong><span>Python and FastAPI</span></li>
+            </ol>
+          </div>
+
+          <div class="feature-cta">
+            <a class="button" href="projects/proctoring.html">Read the full study</a>
+            <a class="text-link" data-link="proctoring.paperUrl" hidden>Paper</a>
+            <a class="text-link" data-link="proctoring.codeUrl" hidden>Code</a>
+            <a class="text-link" data-link="proctoring.demoUrl" hidden>Demo video</a>
+          </div>
+        </article>
+
+        <div class="index">
+          <h3>More research</h3>
+
+          <article class="entry">
+            <div class="entry-title">
+              <h4>Vietnamese speech to sign language</h4>
+              <p class="entry-status">In progress</p>
+            </div>
+            <div class="entry-body">
+              <p>Turning spoken Vietnamese into Vietnamese Sign Language video. The pipeline recognises speech, normalises the text, generates sign glosses, fingerspells words missing from the dictionary, and renders the final video.</p>
+              <a class="entry-link" href="projects/speech-to-sign.html">Read about this study</a>
+              <a class="entry-link" data-link="projects.speechToSign" hidden>Code</a>
+            </div>
+            <ul class="entry-tools" aria-label="Tools">
+              <li>PhoWhisper</li><li>Whisper</li><li>LoRA</li><li>NLP</li><li>Rule-based processing</li>
+            </ul>
+          </article>
+
+          <article class="entry">
+            <div class="entry-title">
+              <h4>Abnormal behaviour detection on metro trains</h4>
+              <p class="entry-status">In progress</p>
+            </div>
+            <div class="entry-body">
+              <p>Detecting unusual behaviour in metro train footage. My work so far covers video data analysis, checking annotation quality, exploratory data analysis, and YOLO object detection.</p>
+              <a class="entry-link" data-link="projects.metro" hidden>View project</a>
+            </div>
+            <ul class="entry-tools" aria-label="Tools">
+              <li>YOLO</li><li>Video analysis</li><li>EDA</li><li>Annotation QA</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="index" id="projects">
+          <h3>Software projects</h3>
+
+          <article class="entry entry--compact">
+            <div class="entry-title"><h4>Boarding house management</h4></div>
+            <div class="entry-body">
+              <p>A web app for running a boarding house.</p>
+              <a class="entry-link" data-link="projects.boardingHouse" hidden>View project</a>
+            </div>
+            <ul class="entry-tools" aria-label="Stack">
+              <li>ASP.NET Core MVC</li><li>C#</li><li>Entity Framework Core</li><li>SQL Server</li>
+            </ul>
+          </article>
+
+          <article class="entry entry--compact">
+            <div class="entry-title"><h4>Pharmacy management</h4></div>
+            <div class="entry-body">
+              <p>A desktop app for a pharmacy, built on a three-layer architecture with printed reports and VietQR payments.</p>
+              <a class="entry-link" data-link="projects.pharmacy" hidden>View project</a>
+            </div>
+            <ul class="entry-tools" aria-label="Stack">
+              <li>C# WinForms</li><li>ADO.NET</li><li>SQL Server</li><li>Crystal Reports</li><li>VietQR</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <header class="section-head">
+          <h2 id="skills-title">Skills</h2>
+          <p>Grouped by area. The tools I use most are in bold.</p>
+        </header>
+        <div class="skills">
+          <div>
+            <h3>Programming</h3>
+            <ul><li class="core">Python</li><li class="core">C / C++</li><li class="core">C#</li><li class="core">SQL</li></ul>
+          </div>
+          <div>
+            <h3>AI and computer vision</h3>
+            <ul><li class="core">PyTorch</li><li class="core">NumPy</li><li class="core">OpenCV</li><li class="core">MediaPipe</li><li>YOLO</li><li>InsightFace / ArcFace</li><li>ByteTrack</li><li>Whisper, PhoWhisper</li><li>LoRA fine-tuning</li></ul>
+          </div>
+          <div>
+            <h3>Software development</h3>
+            <ul><li class="core">FastAPI</li><li class="core">ASP.NET Core MVC</li><li>Entity Framework Core</li><li>WinForms, ADO.NET</li><li>Three-layer architecture</li></ul>
+          </div>
+          <div>
+            <h3>Tools</h3>
+            <ul><li>SQL Server</li><li>GitHub</li><li>Crystal Reports</li><li>VietQR</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section class="contact" id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <header class="section-head">
+        <h2 id="contact-title">Contact</h2>
+        <p>Looking for AI, machine learning, or computer vision internships, and happy to collaborate on research. You can find my code and reach me on GitHub.</p>
+      </header>
+      <div class="contact-grid">
+        <div class="contact-email">
+          <a href="https://github.com/jocyphm16">github.com/jocyphm16</a>
+        </div>
+        <dl class="contact-list">
+          <div data-show-if="links.email" hidden><dt>Email</dt><dd><a data-link="links.email" data-link-prefix="mailto:" data-text="links.email" hidden></a></dd></div>
+          <div data-show-if="links.phone" hidden><dt>Phone</dt><dd><a data-link="links.phone" data-link-prefix="tel:" data-text="links.phone" hidden></a></dd></div>
+          <div data-show-if="links.linkedin" hidden><dt>LinkedIn</dt><dd><a data-link="links.linkedin" hidden>LinkedIn profile</a></dd></div>
+          <div data-show-if="links.scholar" hidden><dt>Google Scholar</dt><dd><a data-link="links.scholar" hidden>Scholar profile</a></dd></div>
+          <div><dt>University</dt><dd>University of Transport and Communications</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Pham Thi Thuy Quynh</p>
+      <p>Updated December 2026</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/site.js"></script>
+</body>
+</html>

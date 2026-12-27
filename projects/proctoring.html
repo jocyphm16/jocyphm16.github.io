@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI-based online exam proctoring — Pham Thi Thuy Quynh</title>
+  <meta name="description" content="A first-prize UTC student research study: gaze estimation with L2CS-Net, identity verification and behaviour analysis for online exam proctoring. 92.00% precision, 15–20 FPS on CPU.">
+  <meta property="og:title" content="AI-based online exam proctoring">
+  <meta property="og:image" content="../assets/img/og.jpg">
+  <meta name="theme-color" content="#eef0e9">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="monogram" href="../index.html" aria-label="Pham Thi Thuy Quynh, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M2 11V2h9M37 2h9v9M46 37v9h-9M11 46H2v-9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text x="24" y="30.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="500" letter-spacing="-0.6" fill="currentColor">PTQ</text>
+          <rect x="37.5" y="8" width="3" height="3" fill="var(--signal)"/>
+        </svg>
+        <span>Pham Thi Thuy Quynh</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#research" aria-current="page">Research</a></li>
+          <li class="optional"><a href="../index.html#projects">Projects</a></li>
+          <li class="optional"><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#research">Research</a><span aria-hidden="true">/</span>Exam proctoring</p>
+
+      <header class="study-head">
+        <h1>AI-based online exam proctoring</h1>
+        <p class="vi" lang="vi">Ứng dụng L2CS-Net giám sát trong thi cử trực tuyến</p>
+        <dl class="study-meta">
+          <div><dt>Role</dt><dd>First author</dd></div>
+          <div><dt>Recognition</dt><dd>First prize, university-level student research, UTC<span data-show-if="proctoring.year" hidden>, <span data-text="proctoring.year"></span></span></dd></div>
+          <div><dt>Data</dt><dd>About 1,500 frames from 25 participants</dd></div>
+          <div><dt>Speed</dt><dd>15–20 FPS on CPU</dd></div>
+          <div data-show-if="proctoring.advisor" hidden><dt>Supervisor</dt><dd data-text="proctoring.advisor"></dd></div>
+          <div data-show-if="proctoring.coauthors" hidden><dt>Co-authors</dt><dd data-text="proctoring.coauthors"></dd></div>
+        </dl>
+      </header>
+
+      <figure class="study-figure">
+        <div class="frame">
+          <picture>
+            <source type="image/webp" srcset="../assets/img/gaze-800.webp 800w, ../assets/img/gaze-1350.webp 1350w" sizes="(max-width: 84rem) 100vw, 84rem">
+            <img src="../assets/img/gaze-1350.jpg" srcset="../assets/img/gaze-800.jpg 800w, ../assets/img/gaze-1350.jpg 1350w" sizes="(max-width: 84rem) 100vw, 84rem" width="1350" height="900" alt="Close-up of the author's face, annotated with a face box, eye markers and a gaze ray pointing up and to the left." loading="lazy">
+          </picture>
+          <svg class="annotation" viewBox="0 0 1350 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <path class="box" d="M470 319v-50h50M740 269h50v50M790 659v50h-50M520 709h-50v-50"/>
+            <text x="470" y="250">face crop</text>
+            <circle class="eye" cx="534" cy="461" r="15"/>
+            <circle class="eye" cx="651" cy="492" r="15"/>
+            <line class="ray" x1="592" y1="476" x2="172" y2="126"/>
+            <circle class="head" cx="172" cy="126" r="9"/>
+            <text x="120" y="96">gaze direction (yaw, pitch)</text>
+          </svg>
+        </div>
+        <figcaption>Figure 1. What the system works with: a face crop, from which L2CS-Net estimates gaze as two angles, yaw and pitch. The annotation here is drawn by hand for illustration.</figcaption>
+      </figure>
+
+      <div class="study-body">
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <p>On this page</p>
+            <a href="#problem">The problem</a>
+            <a href="#contribution">My contribution</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#experiment">Experiment</a>
+            <a href="#results">Results</a>
+            <a href="#links" data-show-if="proctoring.paperUrl proctoring.codeUrl proctoring.demoUrl" hidden>Paper and code</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">The problem</h2>
+            <p class="lead">In an online exam the invigilator becomes a webcam. Someone, or something, still has to notice when a candidate keeps looking away, when a different person sits down, or when behaviour over time stops looking like normal exam-taking.</p>
+            <p>Doing that automatically means answering three questions about every frame: who is in front of the camera, where they are looking, and whether what they have done over the last few moments is abnormal. It also has to run fast enough on an ordinary CPU to keep up with a live video stream.</p>
+          </section>
+
+          <section id="contribution" aria-labelledby="contribution-title">
+            <h2 id="contribution-title">My contribution</h2>
+            <p data-contributions-fallback>I am the first author of this study, which won first prize in UTC’s university-level student research awards. It covers the full system described below, from gaze estimation, identity verification and behaviour analysis to the experiment used to evaluate it.</p>
+            <ul class="plain" data-contributions hidden></ul>
+          </section>
+
+          <section id="pipeline" aria-labelledby="pipeline-title">
+            <h2 id="pipeline-title">Pipeline</h2>
+            <p>Each webcam frame passes through the same chain of components. Per-frame signals are then read over time, so a single glance away is not treated the same as a sustained pattern.</p>
+            <ol class="stages">
+              <li><strong>Find the face</strong><span>Locate the face and its landmarks in the frame.<em>MediaPipe Face Mesh</em></span></li>
+              <li><strong>Follow it across frames</strong><span>Keep a stable track of each face so signals can be read over time.<em>ByteTrack</em></span></li>
+              <li><strong>Check identity</strong><span>Compare face embeddings to verify the candidate is the registered person.<em>InsightFace / ArcFace</em></span></li>
+              <li><strong>Estimate gaze</strong><span>Predict gaze direction from the face crop.<em>L2CS-Net with a ResNet-50 backbone, adaptive scaling</em></span></li>
+              <li><strong>Judge behaviour</strong><span>Turn the stream of per-frame signals into behaviour states and abnormal events.<em>Finite-state machine</em></span></li>
+              <li><strong>Serve results</strong><span>Expose the pipeline as a service.<em>Python, FastAPI</em></span></li>
+            </ol>
+          </section>
+
+          <section id="experiment" aria-labelledby="experiment-title">
+            <h2 id="experiment-title">Experiment</h2>
+            <p>The system was evaluated on frames recorded from participants, measuring precision, recall, F1-score and false positive rate, along with processing speed on a CPU.</p>
+            <dl class="design-grid">
+              <div><dt>Frames</dt><dd>≈ 1,500</dd></div>
+              <div><dt>Participants</dt><dd>25</dd></div>
+              <div><dt>Hardware</dt><dd>CPU<small>no GPU required at 15–20 FPS</small></dd></div>
+            </dl>
+          </section>
+
+          <section id="results" aria-labelledby="results-title">
+            <h2 id="results-title">Results</h2>
+            <p>Precision is the strongest of the three detection scores: when the system raises a flag, it is right 92% of the time. The false positive rate is 8.51%.</p>
+            <div class="bars" role="group" aria-label="Detection metrics, in percent">
+              <div class="bar"><span>Precision</span><div class="bar-track"><div class="bar-fill" style="--v: 92%"></div></div><span class="bar-value">92.00%</span></div>
+              <div class="bar"><span>F1-score</span><div class="bar-track"><div class="bar-fill" style="--v: 89.32%"></div></div><span class="bar-value">89.32%</span></div>
+              <div class="bar"><span>Recall</span><div class="bar-track"><div class="bar-fill" style="--v: 86.79%"></div></div><span class="bar-value">86.79%</span></div>
+              <div class="bar bar--inverse"><span>False positive rate<small>lower is better</small></span><div class="bar-track"><div class="bar-fill" style="--v: 8.51%"></div></div><span class="bar-value">8.51%</span></div>
+              <div class="bars-scale" aria-hidden="true"><span></span><div><span>0</span><span>50</span><span>100</span></div><span></span></div>
+            </div>
+            <p style="margin-top:2rem">The full pipeline runs at 15–20 frames per second on a CPU.</p>
+          </section>
+
+          <section id="links" aria-labelledby="links-title" data-show-if="proctoring.paperUrl proctoring.codeUrl proctoring.demoUrl" hidden>
+            <h2 id="links-title">Paper and code</h2>
+            <div class="resources">
+              <a class="button" data-link="proctoring.paperUrl" hidden>Read the paper</a>
+              <a class="text-link" data-link="proctoring.codeUrl" hidden>Code on GitHub</a>
+              <a class="text-link" data-link="proctoring.demoUrl" hidden>Watch the demo</a>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <nav class="next" aria-label="Continue">
+        <p>Interested in this work for an internship or a collaboration?</p>
+        <a class="button" href="../index.html#contact">Get in touch</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Pham Thi Thuy Quynh</p>
+      <p><a href="../index.html">Back to home</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>

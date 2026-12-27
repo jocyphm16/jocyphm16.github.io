@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vietnamese speech to sign language — Pham Thi Thuy Quynh</title>
+  <meta name="description" content="Ongoing research on turning spoken Vietnamese into Vietnamese Sign Language video: speech recognition, text processing, gloss generation, fingerspelling and video rendering.">
+  <meta property="og:title" content="Vietnamese speech to sign language">
+  <meta property="og:image" content="../assets/img/og.jpg">
+  <meta name="theme-color" content="#eef0e9">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&family=Schibsted+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="monogram" href="../index.html" aria-label="Pham Thi Thuy Quynh, home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M2 11V2h9M37 2h9v9M46 37v9h-9M11 46H2v-9" fill="none" stroke="currentColor" stroke-width="1.6"/>
+          <text x="24" y="30.5" text-anchor="middle" font-family="Newsreader, Georgia, serif" font-size="16.5" font-weight="500" letter-spacing="-0.6" fill="currentColor">PTQ</text>
+          <rect x="37.5" y="8" width="3" height="3" fill="var(--signal)"/>
+        </svg>
+        <span>Pham Thi Thuy Quynh</span>
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html#research" aria-current="page">Research</a></li>
+          <li class="optional"><a href="../index.html#projects">Projects</a></li>
+          <li class="optional"><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <p class="crumbs"><a href="../index.html#research">Research</a><span aria-hidden="true">/</span>Speech to sign language</p>
+
+      <header class="study-head">
+        <h1>Vietnamese speech to sign language</h1>
+        <p class="vi">Turning spoken Vietnamese into Vietnamese Sign Language video.</p>
+        <dl class="study-meta">
+          <div><dt>Status</dt><dd>In progress</dd></div>
+          <div><dt>Input</dt><dd>Spoken Vietnamese</dd></div>
+          <div><dt>Output</dt><dd>Vietnamese Sign Language video</dd></div>
+          <div><dt>Methods</dt><dd>PhoWhisper, Whisper, LoRA, NLP, rule-based processing</dd></div>
+        </dl>
+      </header>
+
+      <figure class="diagram">
+        <div class="plate">
+          <div class="plate-io">
+            <p><span>Input</span>Spoken Vietnamese</p>
+            <p><span>Output</span>Sign language video</p>
+          </div>
+          <div class="pipeline" style="--steps: 5">
+            <ol>
+              <li><strong>Recognise speech</strong><span>Whisper, PhoWhisper</span></li>
+              <li><strong>Process the text</strong><span>Clean and normalise the transcript</span></li>
+              <li><strong>Generate glosses</strong><span>Sentence to a sequence of signs</span></li>
+              <li><strong>Fingerspell unknown words</strong><span>Words missing from the dictionary</span></li>
+              <li><strong>Render video</strong><span>Gloss sequence to sign video</span></li>
+            </ol>
+          </div>
+        </div>
+        <figcaption>Figure 1. The five stages between a spoken sentence and a sign language video.</figcaption>
+      </figure>
+
+      <div class="study-body">
+        <aside class="toc">
+          <nav aria-label="On this page">
+            <p>On this page</p>
+            <a href="#problem">The problem</a>
+            <a href="#pipeline">Pipeline</a>
+            <a href="#methods">Methods</a>
+            <a href="#status">Status</a>
+          </nav>
+        </aside>
+
+        <article class="article">
+          <section id="problem" aria-labelledby="problem-title">
+            <h2 id="problem-title">The problem</h2>
+            <p class="lead">Many Deaf people in Vietnam communicate in Vietnamese Sign Language, which is a language in its own right, not spoken Vietnamese performed with the hands.</p>
+            <p>That means translating speech into signs takes more than transcription. The system has to understand the spoken sentence, restate it as a sequence of signs, deal with words that have no sign, and then show the result as video someone can watch.</p>
+          </section>
+
+          <section id="pipeline" aria-labelledby="pipeline-title">
+            <h2 id="pipeline-title">Pipeline</h2>
+            <p>The work is organised as a pipeline, so each stage can be developed and checked on its own.</p>
+            <ol class="stages">
+              <li><strong>Recognise speech</strong><span>Transcribe Vietnamese audio into text.<em>Whisper, PhoWhisper</em></span></li>
+              <li><strong>Process the text</strong><span>Clean and normalise the transcript so it can be mapped to signs.</span></li>
+              <li><strong>Generate glosses</strong><span>Rewrite the sentence as glosses, written labels for individual signs in signing order.</span></li>
+              <li><strong>Fingerspell unknown words</strong><span>Spell out words that have no entry in the sign dictionary, letter by letter.</span></li>
+              <li><strong>Render video</strong><span>Produce the final sign language video from the gloss sequence.</span></li>
+            </ol>
+          </section>
+
+          <section id="methods" aria-labelledby="methods-title">
+            <h2 id="methods-title">Methods</h2>
+            <p>The project combines learned models with explicit rules:</p>
+            <ul class="plain">
+              <li>PhoWhisper and Whisper for Vietnamese speech recognition</li>
+              <li>LoRA for parameter-efficient fine-tuning</li>
+              <li>NLP techniques for text processing</li>
+              <li>Rule-based processing where explicit rules are more reliable than a model</li>
+            </ul>
+          </section>
+
+          <section id="status" aria-labelledby="status-title">
+            <h2 id="status-title">Status</h2>
+            <p>This is ongoing research. Results will be added here once the evaluation is complete.</p>
+            <div class="resources" data-show-if="projects.speechToSign" hidden>
+              <a class="text-link" data-link="projects.speechToSign" hidden>Code on GitHub</a>
+            </div>
+          </section>
+        </article>
+      </div>
+
+      <nav class="next" aria-label="Continue">
+        <p>Next: <a href="proctoring.html">AI-based online exam proctoring</a></p>
+        <a class="button" href="../index.html#contact">Get in touch</a>
+      </nav>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© <span data-year>2026</span> Pham Thi Thuy Quynh</p>
+      <p><a href="../index.html">Back to home</a></p>
+    </div>
+  </footer>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/site.js"></script>
+</body>
+</html>
